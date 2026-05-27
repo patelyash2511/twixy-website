@@ -10,20 +10,15 @@ export default function ProductDetailPage({ product }: { product: Product }) {
   const isBlackCurrant = product.id === "black-currant";
 
   return (
-    <div
-      className="min-h-screen"
-      style={{ background: isBlackCurrant ? "#0D0218" : "#1A0800" }}
-    >
-      {/* Hero */}
+    <div className="min-h-screen">
       <section
-        className="relative min-h-screen flex items-center overflow-hidden pt-20"
+        className="relative min-h-screen flex items-center overflow-hidden pt-24"
         style={{
           background: isBlackCurrant
-            ? "linear-gradient(135deg, #0D0218, #2D0A4E 40%, #4B1D95 80%, #120A1F)"
-            : "linear-gradient(135deg, #1A0800, #7A3B00 40%, #F28C28 80%, #F5B84B)",
+            ? "linear-gradient(135deg, #0B1122, #1C2750 40%, #4B1D95 80%, #10182E)"
+            : "linear-gradient(135deg, #1C1310, #5A2F10 40%, #BE6A1E 80%, #2A1A11)",
         }}
       >
-        {/* Animated background blobs */}
         <div className="absolute inset-0 overflow-hidden">
           {[...Array(6)].map((_, i) => (
             <motion.div
@@ -43,8 +38,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
           ))}
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          {/* Back button */}
+        <div className="container-shell relative py-20">
           <Link
             href="/products"
             className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-12 transition-colors group"
@@ -54,15 +48,13 @@ export default function ProductDetailPage({ product }: { product: Product }) {
           </Link>
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Bottle */}
             <motion.div
               initial={{ opacity: 0, x: -60 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               className="flex justify-center"
             >
-              <div className="relative">
-                {/* Glow ring */}
+              <div className="relative rounded-[2rem] border border-white/15 bg-white/[0.04] p-6 md:p-8 w-full max-w-md">
                 <div
                   className="absolute inset-0 rounded-full blur-3xl opacity-30"
                   style={{
@@ -81,14 +73,13 @@ export default function ProductDetailPage({ product }: { product: Product }) {
                     alt={`Twixy ${product.name}`}
                     fill
                     unoptimized
-                    className="object-contain drop-shadow-2xl"
+                    className="object-contain drop-shadow-[0_22px_38px_rgba(0,0,0,0.45)]"
                     priority
                   />
                 </motion.div>
               </div>
             </motion.div>
 
-            {/* Info */}
             <motion.div
               initial={{ opacity: 0, x: 60 }}
               animate={{ opacity: 1, x: 0 }}
@@ -104,10 +95,10 @@ export default function ProductDetailPage({ product }: { product: Product }) {
                 {product.volume} • Pre-Mix Water Beverage
               </span>
               <h1
-                className="mt-4 text-white font-black leading-tight"
+                className="mt-4 display-font text-white leading-tight"
                 style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)" }}
               >
-                {product.name}
+                {product.productName}
               </h1>
               <p
                 className="text-lg font-semibold mt-1"
@@ -118,6 +109,36 @@ export default function ProductDetailPage({ product }: { product: Product }) {
               <p className="mt-5 text-white/70 text-base leading-relaxed">
                 {product.longDescription}
               </p>
+
+              <div className="mt-8 grid sm:grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-5">
+                  <h3 className="text-white font-bold text-sm uppercase tracking-wide mb-3">
+                    Taste Profile
+                  </h3>
+                  <ul className="space-y-2">
+                    {product.tasteProfile.map((item) => (
+                      <li key={item} className="text-white/75 text-sm leading-relaxed flex items-start gap-2">
+                        <span className="mt-1 h-1.5 w-1.5 rounded-full bg-white/70" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-5">
+                  <h3 className="text-white font-bold text-sm uppercase tracking-wide mb-3">
+                    Key Features
+                  </h3>
+                  <ul className="space-y-2">
+                    {product.keyFeatures.map((item) => (
+                      <li key={item} className="text-white/75 text-sm leading-relaxed flex items-start gap-2">
+                        <span className="mt-1 h-1.5 w-1.5 rounded-full bg-white/70" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
               <Link
                 href="/contact"
@@ -136,9 +157,23 @@ export default function ProductDetailPage({ product }: { product: Product }) {
         </div>
       </section>
 
-      {/* Flavor Story */}
-      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#0D0218" : "#1A0800" }}>
-        <div className="max-w-4xl mx-auto text-center">
+      <div className="border-y border-white/10 bg-[#0E162D]/80 overflow-hidden py-2">
+        <div className="marquee-track">
+          {[product.name.toUpperCase(), "INSTANT DRINK MIX", "SUMMER READY", "BOLD TASTE", "AQVITAL QUALITY", "TWIXY"].map((item, idx) => (
+            <span key={`${item}-${idx}`} className="whitespace-nowrap text-sm font-semibold text-white/70 px-5">
+              {item}
+            </span>
+          ))}
+          {[product.name.toUpperCase(), "INSTANT DRINK MIX", "SUMMER READY", "BOLD TASTE", "AQVITAL QUALITY", "TWIXY"].map((item, idx) => (
+            <span key={`${item}-dup-${idx}`} className="whitespace-nowrap text-sm font-semibold text-white/70 px-5">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#0E162C" : "#201611" }}>
+        <div className="max-w-4xl mx-auto text-center surface-card p-8 md:p-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -150,7 +185,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
             >
               Flavor Story
             </span>
-            <h2 className="mt-3 text-white text-3xl md:text-4xl font-black mb-6">
+            <h2 className="mt-3 display-font text-white text-3xl md:text-4xl mb-6">
               The origin of every sip
             </h2>
             <p className="text-white/60 text-lg leading-relaxed max-w-2xl mx-auto">
@@ -160,8 +195,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
         </div>
       </section>
 
-      {/* Ingredients */}
-      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#120820" : "#1F0A00" }}>
+      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#0C1428" : "#221710" }}>
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -175,7 +209,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
             >
               What&apos;s Inside
             </span>
-            <h2 className="mt-3 text-white text-3xl font-black">
+            <h2 className="mt-3 display-font text-white text-3xl">
               Clean ingredients. Real flavor.
             </h2>
           </motion.div>
@@ -188,7 +222,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/10"
+                className={`flex items-center gap-3 bg-white/[0.05] rounded-xl p-4 border border-white/12 ${i % 2 === 0 ? "tilt-panel" : "tilt-panel-reverse"}`}
               >
                 <div
                   className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0"
@@ -203,11 +237,9 @@ export default function ProductDetailPage({ product }: { product: Product }) {
         </div>
       </section>
 
-      {/* Nutrition Facts */}
-      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#0D0218" : "#1A0800" }}>
+      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#0F1730" : "#1E140E" }}>
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Facts table */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -219,10 +251,10 @@ export default function ProductDetailPage({ product }: { product: Product }) {
               >
                 Nutrition Facts
               </span>
-              <h2 className="mt-3 text-white text-3xl font-black mb-8">
+              <h2 className="mt-3 display-font text-white text-3xl mb-8">
                 What you&apos;re drinking
               </h2>
-              <div className="bg-white/5 rounded-2xl border border-white/10 overflow-hidden">
+              <div className="bg-white/[0.05] rounded-2xl border border-white/12 overflow-hidden">
                 {product.facts.map((fact, i) => (
                   <div
                     key={fact.label}
@@ -235,13 +267,12 @@ export default function ProductDetailPage({ product }: { product: Product }) {
               </div>
             </motion.div>
 
-            {/* Nutrition image */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.15 }}
-              className="relative h-80 rounded-2xl overflow-hidden"
+              className="relative h-80 rounded-2xl overflow-hidden border border-white/12 bg-white/[0.04]"
             >
               <Image
                 src={product.nutritionImage}
@@ -255,8 +286,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
         </div>
       </section>
 
-      {/* How to use */}
-      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#120820" : "#1F0A00" }}>
+      <section className="py-20 px-4" style={{ background: isBlackCurrant ? "#0D1426" : "#241810" }}>
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -269,7 +299,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
             >
               How To Use
             </span>
-            <h2 className="mt-3 text-white text-3xl font-black mb-10">
+            <h2 className="mt-3 display-font text-white text-3xl mb-10">
               Simple as 1-2-3
             </h2>
 
@@ -285,7 +315,7 @@ export default function ProductDetailPage({ product }: { product: Product }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white/5 rounded-2xl p-6 border border-white/10 text-center"
+                  className={`bg-white/[0.05] rounded-2xl p-6 border border-white/12 text-center ${i % 2 === 0 ? "tilt-panel" : "tilt-panel-reverse"}`}
                 >
                   <div
                     className="w-12 h-12 rounded-full flex items-center justify-center text-xl font-black text-white mx-auto mb-4"

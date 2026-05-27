@@ -15,7 +15,7 @@ const footerLinks = {
   Legal: [
     { label: "Privacy Policy", href: "#" },
     { label: "Terms of Service", href: "#" },
-    { label: "FSSAI Info", href: "#" },
+    { label: "FSSAI Registration", href: "/contact" },
   ],
 };
 
@@ -27,51 +27,39 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#120A1F] text-white">
-      {/* Top CTA strip */}
-      <div className="bg-gradient-to-r from-[#4B1D95] via-[#35BDF5]/20 to-[#4B1D95] py-10 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-black mb-3">
-            Ready to{" "}
-            <span className="bg-gradient-to-r from-[#35BDF5] to-[#F5B84B] bg-clip-text text-transparent">
-              Twist & Sip?
-            </span>
-          </h2>
-          <p className="text-white/70 mb-6 text-lg">
-            Twixy is coming soon. Be the first to know when we launch.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-block bg-white text-[#4B1D95] font-bold px-8 py-3 rounded-full hover:bg-[#35BDF5] hover:text-white transition-all duration-200 hover:scale-105"
-          >
-            Notify Me
-          </Link>
+    <footer className="bg-[#0b1220] text-white border-t site-divider">
+      <section className="container-shell pt-16 pb-12">
+        <div className="surface-card-strong p-7 md:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+          <div>
+            <p className="kicker">Twixy by Aqvital</p>
+            <h2 className="section-heading mt-3 max-w-2xl">Clean hydration design, bold Indian flavors.</h2>
+            <p className="section-text mt-3 text-sm md:text-base">
+              Black Currant and Aam Panna instant drink mixes built for modern retail and everyday refreshment.
+            </p>
+          </div>
+          <Link href="/products" className="btn-primary whitespace-nowrap">Explore Products</Link>
         </div>
-      </div>
+      </section>
 
-      {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="container-shell pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#35BDF5] to-[#4B1D95] flex items-center justify-center">
-                <span className="text-white font-black text-base">T</span>
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#40C2F7] to-[#2F5FD2] flex items-center justify-center">
+                <span className="text-white font-black text-sm">T</span>
               </div>
-              <span className="text-2xl font-black">Twixy</span>
+              <span className="text-2xl font-black tracking-tight">Twixy</span>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed mb-6 max-w-xs">
-              Pre-mix water beverage with flavor locked inside the cap. Twist to
-              release, swirl to mix, and refresh your day.
+            <p className="text-white/65 text-sm leading-relaxed max-w-sm">
+              Aqvital Beverages crafts Twixy to deliver easy-to-mix, high-impact flavors for consumers and channel partners.
             </p>
-            {/* Social */}
-            <div className="flex gap-3">
+            <div className="mt-5 flex gap-3">
               {socials.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#35BDF5] transition-colors duration-200"
+                  className="w-9 h-9 rounded-lg border border-white/20 bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
                 >
                   <Icon size={16} />
                 </a>
@@ -79,10 +67,9 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links */}
           {Object.entries(footerLinks).map(([section, links]) => (
-            <div key={section}>
-              <h3 className="text-white font-bold text-sm uppercase tracking-widest mb-4">
+            <nav key={section} aria-label={section}>
+              <h3 className="text-white font-bold text-sm uppercase tracking-[0.14em] mb-4">
                 {section}
               </h3>
               <ul className="space-y-2.5">
@@ -90,19 +77,18 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-white/50 hover:text-white text-sm transition-colors duration-200"
+                      className="text-white/60 hover:text-white text-sm transition-colors duration-200"
                     >
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
-        {/* Contact info */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10">
+        <div className="mt-12 pt-8 border-t site-divider flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-10">
           <div className="flex items-center gap-2 text-white/50 text-sm">
             <Mail size={14} />
             <span>hello@twixy.in</span>
@@ -113,21 +99,33 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-2 text-white/50 text-sm">
             <MapPin size={14} />
-            <span>Mumbai, Maharashtra, India</span>
+            <span>Kathwada, Ahmedabad, Gujarat, India</span>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white/30 text-xs">
-            © {new Date().getFullYear()} Twixy. All rights reserved. FSSAI Lic.
-            No. 1234567890.
+        <div className="mt-8 p-5 rounded-xl border site-divider bg-white/[0.03]">
+          <p className="text-white/70 text-xs leading-relaxed">
+            FBO: AQVITAL BEVERAGES PRIVATE LIMITED / NILESH HARSHADBHAI TALSANIYA
           </p>
-          <p className="text-white/30 text-xs">
-            Made with ❤️ in India. Twist. Sip. Repeat.
+          <p className="text-white/50 text-xs mt-2 leading-relaxed">
+            Registration No: 20726035000987 | Kind of Business: General Manufacturing |
+            Issued: 06-05-2026 | Fee Paid Upto: 05-05-2027
+          </p>
+          <p className="text-white/40 text-xs mt-2 leading-relaxed">
+            Registered Address: Shed No 54, Radhekrishna Industrial Estate, near Adarsh Silver
+            Industrial Estate, GIDC Kathwada Road No-5, Kathwada, Ahmedabad, Gujarat - 382430.
           </p>
         </div>
-      </div>
+
+        <div className="mt-8 pt-6 border-t site-divider flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-white/30 text-xs">
+            © {new Date().getFullYear()} Aqvital Beverages Pvt. Ltd. All rights reserved.
+          </p>
+          <p className="text-white/30 text-xs">
+            Twixy by Aqvital | FSSAI Registration: 20726035000987
+          </p>
+        </div>
+      </section>
     </footer>
   );
 }

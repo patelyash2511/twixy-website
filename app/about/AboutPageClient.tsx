@@ -20,9 +20,9 @@ const values = [
 
 export default function AboutPageClient() {
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-[#120A1F] via-[#2D0A4E] to-[#4B1D95] pt-32 pb-24 px-4 text-center overflow-hidden relative">
+    <div className="min-h-screen pt-28">
+      <section className="relative px-4 pb-20 overflow-hidden">
+        <div className="absolute inset-0 hero-grid opacity-30" />
         <div className="absolute inset-0">
           {[...Array(8)].map((_, i) => (
             <motion.div
@@ -45,29 +45,25 @@ export default function AboutPageClient() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="relative z-10 max-w-3xl mx-auto"
+          className="relative z-10 max-w-4xl mx-auto text-center"
         >
-          <span className="text-[#35BDF5] text-sm font-bold uppercase tracking-widest">
-            Our Story
+          <span className="kicker">
+            About Aqvital and Twixy
           </span>
-          <h1
-            className="mt-4 text-white font-black leading-tight"
-            style={{ fontSize: "clamp(2.5rem, 7vw, 5rem)" }}
-          >
-            Flavor that{" "}
-            <span className="bg-gradient-to-r from-[#F5B84B] to-[#35BDF5] bg-clip-text text-transparent">
-              waits for you.
+          <h1 className="display-font mt-5 text-white leading-tight" style={{ fontSize: "clamp(2.5rem, 7vw, 5rem)" }}>
+            A modern beverage brand with
+            <span className="block bg-gradient-to-r from-[#F5B84B] to-[#35BDF5] bg-clip-text text-transparent">
+              Indian flavor roots.
             </span>
           </h1>
-          <p className="mt-5 text-white/60 text-lg leading-relaxed">
-            Twixy was born from a simple idea: your drink should taste as fresh
-            as the moment you want it — not the moment it was made.
+          <p className="mt-5 text-white/65 text-lg leading-relaxed max-w-3xl mx-auto">
+            Twixy is Aqvital&apos;s instant drink mix brand, designed for people who want quick prep,
+            refreshing taste, and reliable quality standards.
           </p>
         </motion.div>
       </section>
 
-      {/* Brand manifesto */}
-      <section className="py-20 bg-white px-4">
+      <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -75,25 +71,20 @@ export default function AboutPageClient() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-[#120A1F] text-3xl md:text-4xl font-black leading-tight mb-6">
-                We believe freshness is a{" "}
-                <span className="bg-gradient-to-r from-[#4B1D95] to-[#35BDF5] bg-clip-text text-transparent">
-                  right, not a compromise.
-                </span>
+              <h2 className="display-font text-white text-3xl md:text-4xl leading-tight mb-6">
+                Built for fun moments,
+                <span className="block text-[#35BDF5]">summer refreshment, and party vibes.</span>
               </h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Traditional flavored drinks are mixed at the factory, shipped for days,
-                stored on shelves — by the time they reach you, the flavor is just a
-                memory. We knew there had to be a better way.
+              <p className="text-white/65 leading-relaxed mb-4">
+                Aqvital developed Twixy to blend desi taste familiarity with modern product design.
+                The result is a bold, colorful, and easy-to-prepare drink experience.
               </p>
-              <p className="text-gray-600 leading-relaxed mb-4">
-                Enter Twixy. The flavor concentrate is hermetically sealed inside the
-                cap, isolated from the water until the moment you twist. The result? An
-                explosion of fresh, vibrant taste every single time.
+              <p className="text-white/65 leading-relaxed mb-4">
+                Starting with Black Currant and Aam Panna, the portfolio reflects both
+                playful and culturally rooted flavor choices for Indian consumers.
               </p>
-              <p className="text-gray-600 leading-relaxed">
-                Starting with two iconic Indian flavors — Bold Black Currant and classic
-                Aam Panna — Twixy is on a mission to make hydration exciting again.
+              <p className="text-white/65 leading-relaxed">
+                The brand direction is clear: affordable and tasty refreshment with mature quality standards.
               </p>
             </motion.div>
 
@@ -104,20 +95,20 @@ export default function AboutPageClient() {
               transition={{ delay: 0.15 }}
               className="space-y-4"
             >
-              <div className="bg-gradient-to-br from-[#4B1D95] to-[#2D0A4E] rounded-3xl p-8 text-white">
+              <div className="surface-card rounded-3xl p-8 text-white tilt-panel">
                 <div className="text-5xl font-black text-[#35BDF5] mb-2">01</div>
-                <h3 className="text-xl font-black mb-2">The Twist Cap</h3>
+                <h3 className="text-xl font-black mb-2">Market-Focused Flavor Design</h3>
                 <p className="text-white/60 text-sm leading-relaxed">
-                  Our patented-style cap seals flavor inside a micro-chamber that
-                  releases only when you rotate it. No leaks. No early mixing.
+                  Recipes are built for broad acceptance across age groups,
+                  balancing refreshment, sweetness, and aroma.
                 </p>
               </div>
-              <div className="bg-gradient-to-br from-[#7A3B00] to-[#F28C28] rounded-3xl p-8 text-white">
+              <div className="surface-card rounded-3xl p-8 text-white tilt-panel-reverse">
                 <div className="text-5xl font-black text-[#FFF4D8] mb-2">02</div>
-                <h3 className="text-xl font-black mb-2">The Flavors</h3>
+                <h3 className="text-xl font-black mb-2">Compliance and Manufacturing</h3>
                 <p className="text-white/60 text-sm leading-relaxed">
-                  Cold-pressed concentrate made from real fruit — no artificial
-                  color, no synthetic fragrance. Just real taste.
+                  Twixy is produced under Aqvital&apos;s registered manufacturing operation,
+                  aligning with declared regulatory and quality obligations.
                 </p>
               </div>
             </motion.div>
@@ -125,8 +116,7 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-20 bg-[#FFF4D8] px-4">
+      <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -134,12 +124,11 @@ export default function AboutPageClient() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <h2 className="text-[#120A1F] text-3xl font-black">Our Journey</h2>
+            <h2 className="display-font text-white text-3xl">Our Journey</h2>
           </motion.div>
 
           <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#4B1D95] via-[#35BDF5] to-[#F28C28]" />
+            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#4B1D95] via-[#35BDF5] to-[#F28C28]/70" />
 
             <div className="space-y-10">
               {milestones.map((m, i) => (
@@ -151,19 +140,17 @@ export default function AboutPageClient() {
                   transition={{ delay: i * 0.1 }}
                   className={`relative flex gap-8 md:gap-0 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
                 >
-                  {/* Content */}
                   <div className={`md:w-5/12 pl-16 md:pl-0 ${i % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"}`}>
                     <span className="text-[#35BDF5] text-xs font-bold uppercase tracking-widest">
                       {m.year}
                     </span>
-                    <h3 className="text-[#120A1F] font-black text-xl mt-1 mb-2">
+                    <h3 className="text-white font-black text-xl mt-1 mb-2">
                       {m.title}
                     </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed">{m.desc}</p>
+                    <p className="text-white/55 text-sm leading-relaxed">{m.desc}</p>
                   </div>
 
-                  {/* Dot */}
-                  <div className="absolute left-8 md:left-1/2 w-4 h-4 rounded-full bg-[#35BDF5] border-4 border-[#FFF4D8] -translate-x-1/2 top-1" />
+                  <div className="absolute left-8 md:left-1/2 w-4 h-4 rounded-full bg-[#35BDF5] border-4 border-[#0A101F] -translate-x-1/2 top-1" />
                 </motion.div>
               ))}
             </div>
@@ -171,8 +158,7 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* Values */}
-      <section className="py-20 bg-[#120A1F] px-4">
+      <section className="py-20 px-4">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -180,7 +166,7 @@ export default function AboutPageClient() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <h2 className="text-white text-3xl font-black">
+            <h2 className="display-font text-white text-3xl">
               What we stand for
             </h2>
           </motion.div>
@@ -193,7 +179,7 @@ export default function AboutPageClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white/5 rounded-2xl p-6 border border-white/10 hover:border-[#35BDF5]/30 hover:bg-white/8 transition-all duration-300"
+                className={`bg-white/[0.05] rounded-2xl p-6 border border-white/12 hover:border-[#35BDF5]/30 hover:bg-white/[0.08] transition-all duration-300 ${i % 2 === 0 ? "tilt-panel" : "tilt-panel-reverse"}`}
               >
                 <div className="w-10 h-10 rounded-xl bg-[#35BDF5]/15 flex items-center justify-center mb-4">
                   <Icon size={20} className="text-[#35BDF5]" />
@@ -206,30 +192,24 @@ export default function AboutPageClient() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-[#4B1D95] to-[#2D0A4E] text-center px-4">
+      <section className="py-20 text-center px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          className="surface-card rounded-3xl max-w-4xl mx-auto p-10"
         >
-          <h2 className="text-white text-3xl font-black mb-5">
+          <h2 className="display-font text-white text-3xl mb-5">
             Be part of the Twixy story
           </h2>
           <p className="text-white/60 mb-8 text-lg max-w-xl mx-auto">
-            We&apos;re launching soon. Follow our journey and be first in line.
+            We&apos;re scaling thoughtfully. Connect with us for distribution, partnerships, or launch updates.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="bg-white text-[#4B1D95] font-bold px-8 py-3.5 rounded-full hover:bg-[#35BDF5] hover:text-white transition-all duration-200"
-            >
+            <Link href="/contact" className="btn-primary">
               Get Notified
             </Link>
-            <Link
-              href="/products"
-              className="border border-white/40 text-white font-bold px-8 py-3.5 rounded-full hover:bg-white/10 transition-all duration-200 inline-flex items-center gap-2"
-            >
+            <Link href="/products" className="btn-secondary inline-flex items-center gap-2">
               Explore Products <ArrowRight size={16} />
             </Link>
           </div>

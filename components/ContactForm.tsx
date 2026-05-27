@@ -26,8 +26,8 @@ export default function ContactForm() {
         className="flex flex-col items-center justify-center py-16 text-center"
       >
         <CheckCircle size={56} className="text-[#35BDF5] mb-4" />
-        <h3 className="text-2xl font-black text-white mb-2">You&apos;re on the list!</h3>
-        <p className="text-white/60">We&apos;ll notify you as soon as Twixy launches. Stay fresh!</p>
+        <h3 className="display-font text-2xl text-white mb-2">Message received.</h3>
+        <p className="text-white/60">Our team will get back to you shortly.</p>
       </motion.div>
     );
   }
@@ -45,7 +45,7 @@ export default function ContactForm() {
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             placeholder="Your name"
-            className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm"
+            className="w-full bg-white/[0.06] border border-white/15 rounded-xl px-4 py-3 text-white placeholder:text-white/35 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm"
           />
         </div>
         <div>
@@ -58,7 +58,7 @@ export default function ContactForm() {
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             placeholder="you@email.com"
-            className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm"
+            className="w-full bg-white/[0.06] border border-white/15 rounded-xl px-4 py-3 text-white placeholder:text-white/35 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm"
           />
         </div>
       </div>
@@ -71,7 +71,7 @@ export default function ContactForm() {
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
           placeholder="+91 9876543210"
-          className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm"
+          className="w-full bg-white/[0.06] border border-white/15 rounded-xl px-4 py-3 text-white placeholder:text-white/35 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm"
         />
       </div>
       <div>
@@ -84,7 +84,7 @@ export default function ContactForm() {
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           placeholder="Tell us about your interest, partnership, or feedback..."
-          className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm resize-none"
+          className="w-full bg-white/[0.06] border border-white/15 rounded-xl px-4 py-3 text-white placeholder:text-white/35 focus:outline-none focus:border-[#35BDF5] transition-colors text-sm resize-none"
         />
       </div>
       <motion.button
@@ -92,7 +92,7 @@ export default function ContactForm() {
         disabled={loading}
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className="w-full bg-gradient-to-r from-[#35BDF5] to-[#4B1D95] text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity disabled:opacity-70 disabled:cursor-not-allowed"
+        className="w-full bg-gradient-to-r from-[#35BDF5] to-[#4B1D95] text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 hover:brightness-110 transition disabled:opacity-70 disabled:cursor-not-allowed"
       >
         {loading ? (
           <span className="animate-spin w-5 h-5 border-2 border-white/40 border-t-white rounded-full" />

@@ -1,9 +1,12 @@
 export interface Product {
   id: string;
   name: string;
+  productName: string;
   tagline: string;
   description: string;
   longDescription: string;
+  tasteProfile: string[];
+  keyFeatures: string[];
   volume: string;
   theme: {
     primary: string;
@@ -26,11 +29,25 @@ export const products: Product[] = [
     id: "black-currant",
     slug: "black-currant",
     name: "Black Currant",
-    tagline: "Bold Berry. Deep Energy.",
+    productName: "Twixy Black Currant Drink Mix",
+    tagline: "Sip. Chill. Repeat.",
     description:
-      "Intense wild berry flavor that hits you like a wave. Deep, bold, and refreshingly purple.",
+      "A bold and refreshing black currant flavored beverage with a rich fruity taste and vibrant aroma for cool, juicy refreshment anytime.",
     longDescription:
-      "Experience the wild side of refreshment. Our Black Currant blend captures the deep, tangy essence of ripe blackcurrants—packed with natural antioxidants and a vibrant purple hue that turns every sip into a statement. Perfect for those who want bold flavor with zero compromise.",
+      "Experience the bold and juicy taste of Black Currant with TWIXY Beverage Mix Powder. Specially crafted for a refreshing daily drink, this instant beverage mix delivers a fruity flavor with added Vitamin C and very low sugar content. Just mix with water and enjoy a tasty, cooling drink anytime.",
+    tasteProfile: [
+      "Sweet and tangy black currant flavor",
+      "Smooth fruity finish",
+      "Refreshing chilled experience",
+    ],
+    keyFeatures: [
+      "Instant drink mix",
+      "Refreshing fruity taste",
+      "Easy to prepare",
+      "Perfect for summer and parties",
+      "Attractive flavor and color",
+      "Suitable for all age groups",
+    ],
     volume: "200ml",
     theme: {
       primary: "#4B1D95",
@@ -40,8 +57,8 @@ export const products: Product[] = [
       gradient: "from-[#2D0A4E] via-[#4B1D95] to-[#6B21A8]",
       splashGradient: "from-purple-900 via-purple-700 to-purple-500",
     },
-    bottleImage: "/images/black-currant-bottle.svg",
-    nutritionImage: "/images/aam-panna-nutrition.svg",
+    bottleImage: "/images/black-currant-bottle.jpeg",
+    nutritionImage: "/images/aam-panna-detail.jpeg",
     ingredients: [
       "Purified Water",
       "Black Currant Essence",
@@ -52,24 +69,38 @@ export const products: Product[] = [
     ],
     facts: [
       { label: "Serving Size", value: "200ml" },
-      { label: "Energy", value: "25 kcal" },
-      { label: "Total Carbohydrates", value: "6g" },
-      { label: "Sugars", value: "4g" },
+      { label: "Energy", value: "24 kcal" },
+      { label: "Total Carbohydrates", value: "5.8g" },
+      { label: "Sugars", value: "Very Low" },
       { label: "Sodium", value: "10mg" },
-      { label: "Vitamin C", value: "15mg (25% DV)" },
+      { label: "Vitamin C", value: "Added" },
     ],
     flavorStory:
-      "Sourced from the finest black currant estates, our flavor essence is cold-pressed and sealed inside the twist cap—preserving every ounce of its bold, tangy character until the moment you twist open your Twixy.",
+      "Twixy Black Currant is made for fun moments, summer refreshment, party vibes, and anytime cooling with juicy fruity flavor.",
   },
   {
     id: "aam-panna",
     slug: "aam-panna",
     name: "Aam Panna",
-    tagline: "Desi Summer. Pure Magic.",
+    productName: "Twixy Aam Panna Drink Mix",
+    tagline: "Refreshment Ka New Twist!",
     description:
-      "Classic raw mango goodness with a tangy, sweet twist. The taste of an Indian summer in a bottle.",
+      "A traditional Indian-style refreshing aam panna beverage with the perfect balance of raw mango taste, sweetness, and tangy flavor.",
     longDescription:
-      "Nothing beats the nostalgia of a chilled Aam Panna on a blazing summer afternoon. We've captured that timeless desi flavor—raw mango, a hint of cumin, and a burst of tang—and sealed it right inside the cap. One twist and summer comes rushing back.",
+      "Experience the authentic taste of traditional Indian summer refreshment with TWIXY Aam Panna, a tangy, sweet, and refreshing raw mango drink packed with desi flavors. Made with the delicious blend of raw mango taste, minty freshness, and Indian spices, it gives an instant cooling and energizing feel in every sip.",
+    tasteProfile: [
+      "Raw mango flavor",
+      "Sweet, tangy and refreshing",
+      "Authentic desi taste",
+    ],
+    keyFeatures: [
+      "Instant drink mix",
+      "Summer cooling refreshment",
+      "Desi traditional flavor",
+      "Easy to prepare",
+      "Refreshing and flavorful",
+      "Suitable for all age groups",
+    ],
     volume: "200ml",
     theme: {
       primary: "#F28C28",
@@ -79,8 +110,8 @@ export const products: Product[] = [
       gradient: "from-[#7A3B00] via-[#F28C28] to-[#F5B84B]",
       splashGradient: "from-orange-900 via-orange-500 to-yellow-400",
     },
-    bottleImage: "/images/aam-panna-bottle.svg",
-    nutritionImage: "/images/aam-panna-nutrition.svg",
+    bottleImage: "/images/aam-panna-bottle.jpeg",
+    nutritionImage: "/images/aam-panna-detail.jpeg",
     ingredients: [
       "Purified Water",
       "Raw Mango Concentrate",
@@ -92,14 +123,14 @@ export const products: Product[] = [
     ],
     facts: [
       { label: "Serving Size", value: "200ml" },
-      { label: "Energy", value: "30 kcal" },
-      { label: "Total Carbohydrates", value: "7g" },
-      { label: "Sugars", value: "5g" },
+      { label: "Energy", value: "29 kcal" },
+      { label: "Total Carbohydrates", value: "6.9g" },
+      { label: "Sugars", value: "Balanced" },
       { label: "Sodium", value: "15mg" },
-      { label: "Vitamin C", value: "20mg (33% DV)" },
+      { label: "Vitamin C", value: "Added" },
     ],
     flavorStory:
-      "From the orchards of Maharashtra to your Twixy cap—our raw mango extract is slow-pressed during peak season, blended with traditional spices, and hermetically sealed to lock in that iconic summer taste until you're ready for it.",
+      "Twixy Aam Panna brings desi plus modern flavor together with raw mango character and instant refreshment in every sip.",
   },
 ];
 
